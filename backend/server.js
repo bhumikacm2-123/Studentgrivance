@@ -1,0 +1,106 @@
+
+const express = require("express");
+const cors = require("cors");
+const dotenv = require("dotenv");
+const path = require("path");
+const multer = require("multer");
+
+const connectDB = require("./config/db");
+
+dotenv.config();
+
+const app = express();
+
+// Middleware
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+  })
+);
+
+// Parse JSON and form data
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Serve uploaded grievance attachments
+app.use(
+  "/uploads",
+  express.static(path.join(__dirname, "uploads"))
+);
+
+// Import routes
+const authRoutes = require("./routes/authRoutes");
+const grievanceRoutes = require("./routes/grievanceRoutes");
+const notificationRoutes = require("./routes/notificationRoutes");
+const reportRoutes = require("./routes/reportRoutes");
+
+// Register API routes
+app.use("/api/auth", authRoutes);
+app.use("/api/grievances", grievanceRoutes);
+app.use("/api/notifications", notificationRoutes);
+app.use("/api/reports", reportRoutes);
+
+app.get("/test-reports", (req, res) => {
+  res.json({
+    success: true,
+    message: "Reports route is accessible!"
+  });
+});
+
+// Health check
+app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    message: "Student Grievance Portal API is running!"
+  });
+});
+
+// Handle upload and server errors
+app.use((err, req, res, next) => {
+  if (err instanceof multer.MulterError) {
+    return res.status(400).json({
+      success: false,
+      message:
+        err.code === "LIMIT_FILE_SIZE"
+          ? "File size must not exceed 5 MB."
+          : err.message
+    });
+  }
+
+  if (
+    err.message ===
+    "Only PDF, JPG, JPEG and PNG files are allowed."
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: err.message
+    });
+  }
+
+  console.error("Server error:", err);
+
+  res.status(500).json({
+    success: false,
+    message: "Internal server error."
+  });
+});
+
+// Start server after MongoDB connection
+const PORT = process.env.PORT || 5000;
+
+const startServer = async () => {
+  try {
+    await connectDB();
+
+    app.listen(PORT, () => {
+      console.log(`Server running at http://localhost:${PORT}`);
+    });
+  } catch (error) {
+    console.error("Server startup failed:", error.message);
+    process.exit(1);
+  }
+};
+
+startServer();

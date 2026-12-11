@@ -1,0 +1,1146 @@
+
+/* GLOBAL */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f7fc;
+  color: #172554;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* BRAND */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  background: #2448bd;
+  color: white;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+.brand h2 {
+  font-size: 19px;
+}
+
+.brand p {
+  color: #718096;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* LOGIN AND REGISTER */
+.auth-page {
+  min-height: 100vh;
+}
+
+.topbar {
+  background: white;
+  padding: 18px 7%;
+  border-bottom: 1px solid #e5eaf3;
+}
+
+.auth-container {
+  max-width: 1100px;
+  margin: 55px auto;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.welcome-panel {
+  background: linear-gradient(140deg, #142c73, #3156c8);
+  padding: 55px 40px;
+  border-radius: 22px;
+  color: white;
+  min-height: 500px;
+}
+
+.tag {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #b8ceff;
+}
+
+.welcome-panel h1 {
+  font-size: 42px;
+  margin: 25px 0 15px;
+}
+
+.welcome-panel > p {
+  color: #dce6ff;
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+
+.feature {
+  display: flex;
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.feature > span {
+  background: #ffffff25;
+  padding: 12px;
+  border-radius: 10px;
+  height: fit-content;
+}
+
+.feature h3 {
+  font-size: 16px;
+}
+
+.feature p {
+  color: #dce6ff;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.form-panel {
+  background: white;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 12px 40px #17255412;
+}
+
+.form-heading h2 {
+  font-size: 27px;
+  margin-bottom: 9px;
+}
+
+.form-heading p {
+  color: #77839a;
+  font-size: 14px;
+}
+
+.tabs {
+  display: flex;
+  margin: 28px 0;
+  background: #f0f3fa;
+  padding: 5px;
+  border-radius: 10px;
+}
+
+.tabs button {
+  width: 50%;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  background: transparent;
+  font-weight: bold;
+  color: #64748b;
+}
+
+.tabs button.active {
+  background: #2448bd;
+  color: white;
+}
+
+form label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 15px 0 8px;
+}
+
+form input,
+form select,
+form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce3ef;
+  border-radius: 9px;
+  outline: none;
+  font-size: 14px;
+  background: white;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+  border-color: #3156c8;
+  box-shadow: 0 0 0 3px #3156c81a;
+}
+
+form textarea {
+  resize: vertical;
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px;
+  background: #2448bd;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.submit-btn:hover {
+  background: #18368f;
+  transform: translateY(-1px);
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.message {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #eef4ff;
+  color: #2448bd;
+  font-size: 13px;
+}
+
+.security-note {
+  text-align: center;
+  margin-top: 25px;
+  color: #8792a5;
+  font-size: 12px;
+}
+
+/* DASHBOARD */
+.dashboard-page {
+  min-height: 100vh;
+  background: #f4f7fc;
+}
+
+.dashboard-header {
+  background: white;
+  padding: 18px 7%;
+  border-bottom: 1px solid #e5eaf3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logout-btn {
+  background: white;
+  border: 1px solid #dce3ef;
+  color: #2448bd;
+  padding: 10px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.logout-btn:hover {
+  background: #eef3ff;
+}
+
+.dashboard-content {
+  max-width: 1250px;
+  margin: 40px auto;
+  padding: 0 25px 50px;
+}
+
+.dashboard-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.dashboard-label {
+  color: #3156c8;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.dashboard-welcome h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.dashboard-welcome p:last-child {
+  color: #718096;
+  font-size: 14px;
+}
+
+.student-avatar,
+.profile-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2448bd, #6688ed);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* DASHBOARD STATISTICS */
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 28px;
+}
+
+.dashboard-card {
+  background: white;
+  padding: 27px;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px #17255408;
+  border: 1px solid #edf0f7;
+  transition: 0.2s;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px #17255412;
+}
+
+.card-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  font-size: 23px;
+  margin-bottom: 18px;
+}
+
+.card-icon.blue {
+  background: #e8efff;
+  color: #2448bd;
+}
+
+.card-icon.orange {
+  background: #fff1df;
+  color: #d97706;
+}
+
+.card-icon.green {
+  background: #e3f8ed;
+  color: #16834b;
+}
+
+.dashboard-card p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.dashboard-card h2 {
+  font-size: 32px;
+  margin: 12px 0 5px;
+}
+
+.dashboard-card span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* DASHBOARD PANELS */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.dashboard-panel {
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 5px 20px #17255408;
+  border: 1px solid #edf0f7;
+}
+
+.dashboard-panel h2 {
+  font-size: 19px;
+}
+
+.panel-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.panel-description {
+  color: #8792a5;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.new-grievance-btn {
+  width: auto;
+  margin: 0;
+  padding: 12px 18px;
+  white-space: nowrap;
+}
+
+/* GRIEVANCE FORM */
+.grievance-form {
+  background: #f8faff;
+  border: 1px solid #e5eaf5;
+  padding: 24px;
+  margin-top: 25px;
+  border-radius: 13px;
+}
+
+.grievance-form h3 {
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+
+/* GRIEVANCE LIST */
+.grievance-list {
+  margin-top: 25px;
+  display: grid;
+  gap: 16px;
+}
+
+.grievance-item {
+  border: 1px solid #e7ecf5;
+  border-radius: 12px;
+  padding: 20px;
+  background: #fff;
+}
+
+.grievance-item-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.grievance-item h3 {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.grievance-item > p {
+  margin-top: 12px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.grievance-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid #edf0f5;
+}
+
+.grievance-meta span {
+  color: #718096;
+  font-size: 12px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+  white-space: nowrap;
+  background: #edf2ff;
+  color: #3156c8;
+}
+
+.status-badge.resolved {
+  background: #e3f8ed;
+  color: #16834b;
+}
+
+.status-badge.rejected {
+  background: #feecec;
+  color: #c53030;
+}
+
+.status-badge.in-progress {
+  background: #fff1df;
+  color: #c27803;
+}
+
+.status-badge.under-review {
+  background: #f0eaff;
+  color: #7545b5;
+}
+
+.status-badge.submitted {
+  background: #e8efff;
+  color: #2448bd;
+}
+
+.admin-response {
+  background: #f0f7ff;
+  border-left: 3px solid #3156c8;
+  padding: 13px;
+  margin-top: 16px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.admin-response p {
+  color: #64748b;
+  margin-top: 7px;
+  line-height: 1.6;
+}
+
+/* EMPTY STATE */
+.empty-state {
+  text-align: center;
+  padding: 45px 15px;
+}
+
+.empty-icon {
+  font-size: 35px;
+  color: #3156c8;
+  margin-bottom: 12px;
+}
+
+.empty-state h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  color: #8792a5;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* STUDENT PROFILE */
+.profile-panel {
+  text-align: center;
+}
+
+.profile-avatar {
+  margin: 25px auto 12px;
+  width: 65px;
+  height: 65px;
+}
+
+.profile-panel h3 {
+  font-size: 17px;
+}
+
+.profile-panel > p {
+  color: #8792a5;
+  font-size: 13px;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.profile-details {
+  margin-top: 28px;
+  text-align: left;
+}
+
+.profile-details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid #edf0f5;
+  font-size: 13px;
+}
+
+.profile-details span {
+  color: #8792a5;
+}
+
+.profile-details strong {
+  color: #172554;
+  text-align: right;
+}
+
+.dashboard-message {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.dashboard-message button {
+  border: none;
+  background: transparent;
+  color: #2448bd;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 800px) {
+  .auth-container {
+    grid-template-columns: 1fr;
+    margin: 20px auto;
+    gap: 20px;
+  }
+
+  .welcome-panel {
+    min-height: auto;
+    padding: 35px 25px;
+  }
+
+  .welcome-panel h1 {
+    font-size: 32px;
+  }
+
+  .form-panel {
+    padding: 25px;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-welcome h1 {
+    font-size: 24px;
+  }
+
+  .dashboard-header {
+    padding: 15px 20px;
+  }
+
+  .dashboard-content {
+    margin-top: 25px;
+    padding: 0 15px 35px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand h2 {
+    font-size: 15px;
+  }
+
+  .brand p {
+    font-size: 11px;
+  }
+
+  .logout-btn {
+    padding: 9px 13px;
+  }
+
+  .dashboard-panel {
+    padding: 19px;
+  }
+
+  .grievance-item-heading {
+    flex-direction: column;
+  }
+
+  .panel-heading-row {
+    align-items: stretch;
+  }
+
+  .new-grievance-btn {
+    width: 100%;
+  }
+
+  .student-avatar {
+    width: 45px;
+    height: 45px;
+  }
+}
+.grievance-id {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  letter-spacing: 0.4px;
+}
+.grievance-filters {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.grievance-filters input,
+.grievance-filters select {
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.grievance-filters input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.selected-file {
+  margin-top: 10px;
+  color: #166534;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.file-help {
+  margin: 6px 0 16px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.attachment-display {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 12px;
+  background: #f1f5f9;
+  border-radius: 8px;
+}
+
+.attachment-display a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.attachment-display a:hover {
+  text-decoration: underline;
+}
+
+/* NOTIFICATION PANEL */
+
+.notification-panel {
+  background: #ffffff;
+  padding: 25px;
+  margin: 25px 0;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.notification-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.notification-heading h2 {
+  color: #172554;
+  margin-bottom: 5px;
+}
+
+.notification-heading p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.notification-heading button,
+.notification-item button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.notification-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notification-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.notification-item.unread {
+  background: #eff6ff;
+  border-left: 4px solid #2563eb;
+}
+
+.notification-item.read {
+  background: #f8fafc;
+}
+
+.notification-item strong {
+  color: #1e293b;
+}
+
+.notification-item p {
+  margin: 7px 0;
+  color: #475569;
+}
+
+.notification-item small {
+  color: #64748b;
+}
+
+.notification-empty {
+  text-align: center;
+  padding: 30px;
+  color: #64748b;
+}
+
+.notification-error {
+  color: #dc2626;
+  margin-bottom: 15px;
+}
+
+@media (max-width: 600px) {
+  .notification-heading,
+  .notification-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ==========================================
+   MODERN STUDENT GRIEVANCE PORTAL DESIGN
+   ========================================== */
+
+:root {
+  --primary: #3156c8;
+  --primary-dark: #2344a8;
+  --text-main: #172554;
+  --text-muted: #64748b;
+  --surface: #ffffff;
+  --page-bg: #f5f7fc;
+  --border: #e6eaf2;
+  --radius: 16px;
+}
+
+body {
+  background: var(--page-bg);
+  color: var(--text-main);
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+/* Dashboard header */
+
+.dashboard-header {
+  padding: 16px 5%;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.035);
+}
+
+.brand-icon {
+  border-radius: 14px;
+  background: linear-gradient(135deg, #3156c8, #5278e8);
+  box-shadow: 0 5px 12px rgba(49, 86, 200, 0.2);
+}
+
+.brand h2 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+/* Main dashboard */
+
+.dashboard-content {
+  max-width: 1400px;
+  margin: 32px auto;
+  padding: 0 32px 55px;
+}
+
+.dashboard-welcome {
+  margin-bottom: 30px;
+}
+
+.dashboard-welcome h1 {
+  font-size: 30px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.dashboard-welcome p:last-child {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Statistics cards */
+
+.dashboard-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.dashboard-card {
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.07);
+}
+
+.dashboard-card h2 {
+  font-size: 34px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+/* Dashboard panels */
+
+.dashboard-grid {
+  grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.9fr);
+  gap: 24px;
+}
+
+.dashboard-panel,
+.notification-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 3px 14px rgba(15, 23, 42, 0.035);
+}
+
+.dashboard-panel h2,
+.notification-heading h2 {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+/* Buttons */
+
+.submit-btn,
+.new-grievance-btn {
+  background: linear-gradient(135deg, #3156c8, #4169dc);
+  border-radius: 10px;
+  font-weight: 650;
+  box-shadow: 0 4px 10px rgba(49, 86, 200, 0.14);
+  transition: all 0.2s ease;
+}
+
+.submit-btn:hover,
+.new-grievance-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(49, 86, 200, 0.2);
+}
+
+.logout-btn {
+  border-radius: 9px;
+  font-weight: 650;
+  transition: 0.2s ease;
+}
+
+/* Grievance form */
+
+.grievance-form {
+  background: #fbfcff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 26px;
+}
+
+form input,
+form select,
+form textarea,
+.grievance-filters input,
+.grievance-filters select {
+  border: 1px solid #dce3ef;
+  border-radius: 9px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus,
+.grievance-filters input:focus,
+.grievance-filters select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(49, 86, 200, 0.1);
+}
+
+/* Grievance cards */
+
+.grievance-list {
+  gap: 15px;
+}
+
+.grievance-item {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.grievance-item:hover {
+  border-color: #cbd7f5;
+  box-shadow: 0 5px 15px rgba(15, 23, 42, 0.045);
+}
+
+.grievance-item h3 {
+  font-weight: 700;
+}
+
+.grievance-id {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Status labels */
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Notifications */
+
+.notification-panel {
+  margin: 0 0 24px;
+}
+
+.notification-heading {
+  margin-bottom: 22px;
+}
+
+.notification-heading button,
+.notification-item button {
+  border-radius: 9px;
+  font-weight: 650;
+  transition: 0.2s ease;
+}
+
+.notification-heading button:hover,
+.notification-item button:hover {
+  background: var(--primary-dark);
+}
+
+.notification-item {
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.notification-item.unread {
+  background: #f3f6ff;
+}
+
+.notification-empty {
+  padding: 35px 15px;
+}
+
+/* Student profile */
+
+.profile-panel {
+  border-radius: 16px;
+}
+
+.profile-avatar {
+  background: linear-gradient(135deg, #3156c8, #7191ee);
+  box-shadow: 0 5px 14px rgba(49, 86, 200, 0.18);
+}
+
+/* Authentication pages */
+
+.auth-container {
+  gap: 35px;
+  max-width: 1150px;
+}
+
+.welcome-panel {
+  border-radius: 22px;
+  box-shadow: 0 15px 35px rgba(20, 44, 115, 0.15);
+}
+
+.form-panel {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.06);
+}
+
+/* Responsive design */
+
+@media (max-width: 900px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-content {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-content {
+    margin-top: 22px;
+    padding: 0 14px 30px;
+  }
+
+  .dashboard-welcome {
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .dashboard-welcome h1 {
+    font-size: 23px;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .dashboard-panel,
+  .notification-panel {
+    padding: 19px;
+  }
+
+  .grievance-form {
+    padding: 17px;
+  }
+}
+
