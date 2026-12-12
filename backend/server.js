@@ -90,6 +90,45 @@ app.use((err, req, res, next) => {
 // Start server after MongoDB connection
 const PORT = process.env.PORT || 5000;
 
+const dns = require("dns").promises;
+const tls = require("tls");
+
+async function testMongoNetwork() {
+  const host = "ac-pcdravn-shard-00-00.ugm2ikp.mongodb.net";
+
+  try {
+    const addresses = await dns.lookup(host, { all: true });
+    console.log("DNS test successful:", addresses);
+
+    const socket = tls.connect({
+      host,
+      port: 27017,
+      servername: host,
+      minVersion: "TLSv1.2",
+      timeout: 10000
+    });
+
+    socket.on("secureConnect", () => {
+      console.log("TLS test successful");
+      socket.end();
+    });
+
+    socket.on("error", (error) => {
+      console.error("TLS test failed:", error.message);
+    });
+
+    socket.on("timeout", () => {
+      console.error("TLS test timed out");
+      socket.destroy();
+    });
+  } catch (error) {
+    console.error("DNS test failed:", error.message);
+  }
+}
+
+testMongoNetwork();
+
+
 const startServer = async () => {
   try {
     await connectDB();
